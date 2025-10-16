@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Narayana Academic Calendar 2025-26</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 20px; }
+    h1 { text-align: center; color: #004080; }
+    .buttons { text-align: center; margin: 20px; }
+    button { margin: 5px; padding: 10px 15px; border: none; border-radius: 6px;
+      background: #004080; color: white; font-size: 14px; cursor: pointer; }
+    button:hover { background: #0066cc; }
+    .calendar { display: none; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .month { background: white; border-radius: 8px; padding: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .month h2 { text-align: center; font-size: 18px; background: #004080;
+      color: white; border-radius: 6px; padding: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    th, td { width: 14.2%; height: 55px; border: 1px solid #ccc; 
+      text-align: center; vertical-align: top; padding: 2px; }
+    th { background: #e6e6e6; }
+    .holiday { background: #ff4d4d; color: white; }
+    .exam { background: #ff944d; color: white; }
+    .ptm { background: #66b3ff; }
+    .event { background: #ffcc00; }
+    .session { background: #33cc33; color: white; }
+    .event-text { font-size: 9px; display: block; margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <h1>Narayana Academic Calendar 2025 - 2026</h1>
+  <div class="buttons">
+    <button onclick="showCalendar()">Academic Calendar</button>
+    <button onclick="showUpcoming()">Upcoming Events</button>
+    <button onclick="showHome()">Back</button>
+  </div>
+
+  <div id="calendar" class="calendar"></div>
+  <div id="upcoming" style="display:none; text-align:center;"></div>
+
+<script>
+const events = {
+  // ✅ April 2025
+  "2025-04-02": { type: "holiday", note: "Ram Navami" },
+  "2025-04-04": { type: "holiday", note: "Good Friday" },
+  "2025-04-14": { type: "holiday", note: "Ambedkar Jayanti" },
+  "2025-04-15": { type: "holiday", note: "Bengali New Year" },
+  "2025-04-22": { type: "ptm", note: "PTM Day" },
+  "2025-04-25": { type: "exam", note: "Periodic Test I Begins" },
+  
+  // ✅ May 2025
+  "2025-05-01": { type: "holiday", note: "May Day" },
+  "2025-05-02": { type: "holiday", note: "Id-ul-Fitr" },
+  "2025-05-09": { type: "holiday", note: "Rabindra Jayanti" },
+  "2025-05-26": { type: "ptm", note: "PTM Day" },
+  
+  // ✅ June 2025
+  "2025-06-05": { type: "holiday", note: "Id-ul-Zuha" },
+  "2025-06-15": { type: "exam", note: "Unit Test I" },
+  
+  // ✅ July 2025
+  "2025-07-17": { type: "holiday", note: "Muharram" },
+  "2025-07-26": { type: "ptm", note: "PTM Day" },
+  
+  // ✅ August 2025
+  "2025-08-15": { type: "holiday", note: "Independence Day" },
+  "2025-08-27": { type: "holiday", note: "Ganesh Chaturthi" },
+  "2025-08-30": { type: "exam", note: "Periodic Test II Begins" },
+  
+  // ✅ September 2025
+  "2025-09-05": { type: "event", note: "Teachers' Day" },
+  "2025-09-27": { type: "holiday", note: "Mahalaya" },
+  
+  // ✅ October 2025
+  "2025-10-01": { type: "holiday", note: "Gandhi Jayanti" },
+  "2025-10-02": { type: "vac", note: "Puja Vacation Starts" },
+  "2025-10-12": { type: "vac", note: "Puja Vacation Ends" },
+  
+  // ✅ November 2025
+  "2025-11-14": { type: "event", note: "Children's Day" },
+  "2025-11-23": { type: "holiday", note: "Guru Nanak Jayanti" },
+  "2025-11-26": { type: "ptm", note: "PTM Day" },
+  
+  // ✅ December 2025
+  "2025-12-25": { type: "holiday", note: "Christmas" },
+  "2025-12-28": { type: "vac", note: "Winter Vacation Starts" },
+  
+  // ✅ January 2026
+  "2026-01-01": { type: "vac", note: "Winter Vacation Ends" },
+  "2026-01-23": { type: "holiday", note: "Netaji Jayanti" },
+  "2026-01-26": { type: "holiday", note: "Republic Day" },
+  
+  // ✅ February 2026
+  "2026-02-18": { type: "event", note: "Annual Sports Day" },
+  "2026-02-20": { type: "ptm", note: "PTM Day" },
+  
+  // ✅ March 2026
+  "2026-03-10": { type: "exam", note: "Annual Examination Begins" },
+  "2026-03-20": { type: "ptm", note: "Final PTM Day" },
+  "2026-03-23": { type: "holiday", note: "Session Break" },
+  "2026-03-31": { type: "session", note: "New Academic Session Begins" },
+};
+
+function generateCalendar() {
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+  const months = ["April","May","June","July","August","September","October","November","December","January","February","March"];
+  const year = [2025,2025,2025,2025,2025,2025,2025,2025,2025,2026,2026,2026];
+
+  months.forEach((month, i) => {
+    const m = document.createElement("div");
+    m.className = "month";
+    m.innerHTML = `<h2>${month} ${year[i]}</h2><table><tr>
+    <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th>
+    <th>Thu</th><th>Fri</th><th>Sat</th></tr></table>`;
+    const tbl = m.querySelector("table");
+    let d = new Date(year[i], i+3, 1); // April = index 0
+    if (month === "January") d = new Date(2026,0,1);
+    if (month === "February") d = new Date(2026,1,1);
+    if (month === "March") d = new Date(2026,2,1);
+
+    let firstDay = d.getDay();
+    let daysInMonth = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+    let row = document.createElement("tr");
+
+    for (let x=0;x<firstDay;x++) row.appendChild(document.createElement("td"));
+    for (let day=1; day<=daysInMonth; day++) {
+      const td = document.createElement("td");
+      let dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      td.innerHTML = day;
+      if (events[dateStr]) {
+        td.classList.add(events[dateStr].type);
+        td.innerHTML = day + `<span class='event-text'>${events[dateStr].note}</span>`;
+      }
+      row.appendChild(td);
+      if ((day+firstDay)%7===0 || day===daysInMonth) { tbl.appendChild(row); row=document.createElement("tr"); }
+    }
+    calendar.appendChild(m);
+  });
+}
+
+function showCalendar() {
+  document.getElementById("calendar").style.display="grid";
+  document.getElementById("upcoming").style.display="none";
+}
+
+function showUpcoming() {
+  document.getElementById("calendar").style.display="none";
+  const up = document.getElementById("upcoming");
+  up.innerHTML = "<h2>Upcoming Events</h2>";
+  let today = new Date("2025-04-01"); // for demo, you can use new Date()
+  for (let [date, ev] of Object.entries(events)) {
+    let d = new Date(date);
+    if (d >= today) {
+      up.innerHTML += `<p><b>${date}</b>: ${ev.note}</p>`;
+    }
+  }
+  up.style.display="block";
+}
+
+function showHome() {
+  document.getElementById("calendar").style.display="none";
+  document.getElementById("upcoming").style.display="none";
+}
+
+generateCalendar();
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Careers – Narayana School Raiganj</title>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(to right, #e3f2fd, #fff3e0);
+    color: #222;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(to right, #1976d2, #ff9800);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .nav-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+  }
+
+  .logo img {
+    height: 60px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  nav a:hover {
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff9800;
+  }
+
+  /* ===== MARQUEE ===== */
+  .marquee {
+    background: linear-gradient(to right, #ff9800, #1976d2);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 8px 0;
+    text-shadow: 0 0 6px rgba(255,255,255,0.8);
+    overflow: hidden;
+  }
+
+  .marquee span {
+    display: inline-block;
+    animation: scrollText 18s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes scrollText {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    width: 100%;
+    height: 65vh;
+    overflow: hidden;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* keeps full image visible */
+    display: block;
+  }
+
+  /* ===== CONTENT ===== */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  h2 {
+    color: #1976d2;
+    font-size: 1.9rem;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  h3 {
+    color: #ff9800;
+    margin-bottom: 10px;
+  }
+
+  p, a {
+    color: #333;
+  }
+
+  .grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  .grid.cols-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    padding: 25px;
+    transition: all 0.4s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+
+  /* ===== FORM ===== */
+  form {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: grid;
+    gap: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    animation: fadeUp 1.2s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  label {
+    font-weight: 600;
+    color: #0b1324;
+  }
+
+  input, select, textarea {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    width: 100%;
+    transition: 0.3s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 8px rgba(25, 118, 210, 0.3);
+  }
+
+  button {
+    background: linear-gradient(45deg, #1976d2, #ff9800);
+    color: #fff;
+    font-weight: 700;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.3s ease-in-out;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,152,0,0.5);
+  }
+
+  /* ===== FLOATING EFFECTS ===== */
+  .float-up {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: floatUp 1.2s ease forwards;
+  }
+
+  @keyframes floatUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: linear-gradient(to right, #1976d2, #ff9800);
+    color: #fff;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 60px;
+  }
+
+  footer a {
+    color: #fff;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  footer a:hover {
+    text-decoration: none;
+  }
+
+  @media (max-width: 700px) {
+    nav ul { justify-content: center; gap: 10px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="nav-container">
+    <div class="logo">
+      <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\Narayana School Logo.png" alt="Narayana School Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="schoolproject14.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="infrastructure.html">Infrastructure</a></li>
+        <li><a href="admission.html">Admission</a></li>
+        <li><a href="digitalinitiative.html">Digital Initiatives</a></li>
+        <li><a href="club.html">Clubs</a></li>
+        <li><a href="event.html">Events</a></li>
+        <li><a href="resultset.html">Results</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="career.html">Careers</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee">
+  <span>📢 Exciting Opportunities! | Now Hiring: PGT – Computer Science, TGT – Mathematics, PRT – English, Administrative Officer | Apply Now to Join Narayana School Raiganj Family 🌟</span>
+</div>
+
+<!-- ===== HERO (IMAGE ONLY) ===== -->
+<section class="hero">
+  <img src="C:\Users\Nemo\Downloads\west-bengal-career-page-web-1718457038-708928527.jpg" alt="Careers Banner">
+</section>
+
+<!-- ===== INTRO ===== -->
+<section class="float-up">
+  <h2>Join Our Team</h2>
+  <p>At Narayana School Raiganj, we believe that great teachers build great futures. We’re looking for passionate educators, administrators, and staff members who share our commitment to nurturing young minds and delivering excellence in education. Join us in shaping tomorrow’s leaders today.</p>
+</section>
+
+<!-- ===== OPENINGS ===== -->
+<section class="float-up">
+  <h2>Current Openings (2025–26)</h2>
+  <div class="grid cols-2">
+    <div class="card"><h3>PGT – Computer Science</h3><p><strong>Qualification:</strong> M.Sc./MCA/B.Tech in CS with B.Ed.<br><strong>Experience:</strong> 2+ years CBSE senior secondary.</p></div>
+    <div class="card"><h3>TGT – Mathematics</h3><p><strong>Qualification:</strong> Graduate/Postgraduate in Maths with B.Ed.<br><strong>Experience:</strong> 2+ years teaching middle/secondary.</p></div>
+    <div class="card"><h3>PRT – English</h3><p><strong>Qualification:</strong> Graduate in English with B.Ed./D.El.Ed.<br><strong>Experience:</strong> 1–3 years primary teaching.</p></div>
+    <div class="card"><h3>Lab Assistant – Science</h3><p><strong>Qualification:</strong> B.Sc. (Physics/Chemistry/Biology).<br><strong>Experience:</strong> 1+ year lab work.</p></div>
+    <div class="card"><h3>Administrative Officer</h3><p><strong>Qualification:</strong> Graduate/MBA preferred.<br><strong>Experience:</strong> 3+ years in school admin.</p></div>
+    <div class="card"><h3>Front Office Executive</h3><p><strong>Qualification:</strong> Graduate with excellent communication.<br><strong>Experience:</strong> 1–2 years front desk.</p></div>
+  </div>
+</section>
+
+<!-- ===== APPLY FORM ===== -->
+<section class="float-up">
+  <h2>Submit Your Application</h2>
+  <p style="text-align:center;">Interested candidates can apply online or email their resume to <strong><a href="mailto:careers.raiganj@narayanagroup.com">careers.raiganj@narayanagroup.com</a></strong>.</p>
+
+  <form>
+    <label>Full Name <input type="text" placeholder="Your full name" required></label>
+    <label>Email ID <input type="email" placeholder="Your email address" required></label>
+    <label>Phone Number <input type="tel" placeholder="Your contact number" pattern="[0-9]{10}" required></label>
+    <label>Position Applied For
+      <select required>
+        <option value="">Select Position</option>
+        <option>PGT – Computer Science</option>
+        <option>TGT – Mathematics</option>
+        <option>PRT – English</option>
+        <option>Lab Assistant – Science</option>
+        <option>Administrative Officer</option>
+        <option>Front Office Executive</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <label>Upload Resume <input type="file" accept=".pdf,.doc,.docx" required></label>
+    <label>Additional Message <textarea rows="4" placeholder="Write a short message or cover note"></textarea></label>
+    <button type="submit">Submit Application</button>
+  </form>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 Narayana School Raiganj · All Rights Reserved</p>
+  <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms & Conditions</a></p>
+</footer>
+
+</body>
+</html>

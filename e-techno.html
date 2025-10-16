@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eTECHNO – Narayana School Raiganj</title>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #fafafa;
+    line-height: 1.7;
+    color: #222;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(to right, #1976d2, #ff9800);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .nav-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo img { height: 60px; }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  nav a:hover { text-shadow: 0 0 10px #fff; }
+
+  /* ===== HERO ===== */
+  .hero {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .hero img {
+    width: 100%;
+    height: auto;
+    max-height: 100vh;
+    object-fit: contain; /* keeps perfect ratio */
+    object-position: center;
+  }
+
+  /* ===== CONTENT ===== */
+  section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+  }
+
+  h2 {
+    color: #1976d2;
+    margin: 25px 0 10px;
+  }
+
+  h3 { color: #ff9800; margin-top: 20px; }
+
+  p { margin-bottom: 18px; color: #333; }
+
+  ul { margin-left: 25px; }
+
+  /* ===== CARD GRID ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  }
+
+  .card img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+
+  .card h4 {
+    color: #0b1324;
+    margin-bottom: 6px;
+  }
+
+  .card p { font-size: 15px; }
+
+  /* ===== CENTER IMAGE ===== */
+  .center-image {
+    text-align: center;
+    margin: 40px 0 25px;
+  }
+
+  .center-image img {
+    width: 60%;
+    max-width: 550px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  blockquote {
+    font-style: italic;
+    color: #444;
+    background: #f4f6f8;
+    padding: 10px 15px;
+    border-left: 4px solid #1976d2;
+    border-radius: 6px;
+    margin: 15px 0;
+  }
+
+  footer {
+    background: linear-gradient(to right, #1976d2, #ff9800);
+    color: #fff;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 50px;
+  }
+
+  footer a { color: #fff; text-decoration: underline; }
+
+  @media(max-width:700px) {
+    .hero {
+      height: auto;
+      padding: 0;
+    }
+    .hero img {
+      width: 100%;
+      height: auto;
+    }
+    .card {
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="nav-container">
+    <div class="logo">
+      <img src="C:\users\nemo\OneDrive\Desktop\Academic Expo\Narayana School Logo.png" alt="Narayana Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="schoolproject14.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="infrastructure.html">Infrastructure</a></li>
+        <li><a href="admission.html">Admission</a></li>
+        <li><a href="digital.html">Digital Initiatives</a></li>
+        <li><a href="clubs.html">Clubs</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="careers.html">Careers</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\IMG_8921.PNG" alt="E-Techno Banner">
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<section>
+  <h2>Welcome to Narayana’s eTechno Programme – Prepare Students for the Competitive World Ahead</h2>
+  <p>At Narayana, we understand that the middle and secondary school years (Classes 6 to 10) are pivotal in a student’s educational journey. Our eTechno Programme is designed to unlock your child’s full potential by blending academic excellence with overall growth. By fostering critical thinking, creativity, and resilience, we ensure that students are not only well-prepared for their future challenges but also equipped to thrive in an increasingly competitive world.</p>
+
+  <h2>What Sets Narayana e-Techno Programme Apart?</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <img src="C:\users\nemo\OneDrive\Pictures\Screenshots 1\Screenshot 2025-10-12 155621.png" alt="Comprehensive Curriculum">
+      <div>
+        <h4>Comprehensive Curriculum</h4>
+        <p>A customised, integrated curriculum drawing the best of CBSE, ICSE, IGCSE, and IB boards for deeper conceptual understanding.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\Nemo\OneDrive\Pictures\Screenshots 1\Screenshot 2025-10-12 155657.png" alt="Common Teaching">
+      <div>
+        <h4>Common Teaching</h4>
+        <p>Unified teaching across all schools with a 1+1 model combining theory and practice for effective learning.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\Nemo\OneDrive\Pictures\Screenshots 1\Screenshot 2025-10-12 155742.png" alt="Common Microschedule">
+      <div>
+        <h4>Common Microschedule</h4>
+        <p>Our curriculum is organised and distributed daily and monthly across all branches, ensuring focus and structure in learning.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\Nemo\OneDrive\Pictures\Screenshots 1\Screenshot 2025-10-12 155812.png" alt="Adoption Calling Programme">
+      <div>
+        <h4>Adoption Calling Programme</h4>
+        <p>Dedicated mentors provide academic support and personalised feedback to students and parents, ensuring complete guidance and motivation.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\Nemo\OneDrive\Pictures\Screenshots 1\Screenshot 2025-10-12 155900.png" alt="Common Analysis">
+      <div>
+        <h4>Common Analysis</h4>
+        <p>In-depth performance analysis within three days of exams, helping students track progress and nurture a competitive spirit.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\Nemo\OneDrive\Pictures\Screenshots 1\Screenshot 2025-10-12 155942.png" alt="Common Examination">
+      <div>
+        <h4>Common Examination</h4>
+        <p>Diverse assessments, including JEE/NEET models and CCE-guided projects, uniformly conducted across Narayana schools.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\Nemo\OneDrive\Pictures\Screenshots 1\Screenshot 2025-10-12 160032.png" alt="Error Analysis">
+      <div>
+        <h4>Personalised Error Analysis and Correction</h4>
+        <p>Each student receives an individual error list highlighting question-wise mistakes, ensuring focused correction and improvement.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\Nemo\OneDrive\Pictures\Screenshots 1\Screenshot 2025-10-12 160101.png" alt="Disha Wellness">
+      <div>
+        <h4>DISHA Mental Wellness Programme</h4>
+        <p>The Disha Programme focuses on holistic well-being, offering emotional and psychological support for students, parents, and educators.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\Nemo\OneDrive\Pictures\Screenshots 1\Screenshot 2025-10-12 160132.png" alt="Olympiad Programme">
+      <div>
+        <h4>Olympiad Programme</h4>
+        <p>Encourages students to think critically and participate in global Olympiads through comprehensive learning and practical applications.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="text-align:center;">State-of-the-Art Infrastructure</h2>
+  <div class="center-image">
+    <img src="C:\Users\Nemo\OneDrive\Pictures\Screenshots 1\Screenshot 2025-10-12 160218.png" alt="Infrastructure">
+  </div>
+  <p style="text-align:center;">Our dynamic and interactive learning environment, equipped with cutting-edge robotics, computer, and science labs, provides hands-on experience to deepen conceptual understanding.</p>
+
+  <h2>Narayana Programmes and Objectives</h2>
+  <p>Narayana’s bespoke programmes — e-Techno, Olympiad, and CO — are meticulously designed to achieve specific academic outcomes. Each programme is tailored to the unique strengths and aspirations of students, fostering a personalised journey toward success in both academics and life.</p>
+
+  <h2>Digital Ecosystem</h2>
+  <p><strong>1. nCONNECT:</strong> Strengthens parent-school collaboration with real-time updates, attendance tracking, and seamless communication for better engagement.</p>
+
+  <p><strong>2. nLearn:</strong> Optimises performance through expertly curated content, adaptive practice, AI-powered tutoring, and in-depth analytics for conceptual mastery and improvement.</p>
+
+  <h2>Academics and Beyond</h2>
+  <ul>
+    <li><strong>National Space Society (NSS) Space Settlement Contest:</strong> Organised by NASA, encouraging students to design human settlements in space using innovative ideas.</li>
+    <li><strong>Co-scholastic Activities:</strong> Clubs and group learning that promote interdisciplinary thinking and link academics to real-world applications.</li>
+    <li><strong>Extracurricular Competitions:</strong> Global awareness, diplomacy, and confident public speaking through engaging contests and debates.</li>
+    <li><strong>nSports:</strong> A holistic physical education programme promoting fitness, teamwork, and the spirit of fair competition.</li>
+  </ul>
+
+  <h2>In Conclusion</h2>
+  <p>In the Narayana eTechno Programme, we understand the unique needs of middle and secondary school students. Our curriculum not only deepens academic understanding but also sparks curiosity, analytical ability, and confidence. Through a balanced, innovation-driven approach, we guide students to face challenges with courage and clarity — because at Narayana, your dreams are our dreams.</p>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 Narayana School Raiganj · All Rights Reserved</p>
+  <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms & Conditions</a></p>
+</footer>
+
+</body>
+</html>

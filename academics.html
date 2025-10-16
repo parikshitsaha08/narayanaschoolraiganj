@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Academics – Narayana School Raiganj</title>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #fafafa;
+    line-height: 1.7;
+    color: #222;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(to right, #1976d2, #ff9800);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .nav-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+  }
+
+  .logo img {
+    height: 60px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    transition: 0.3s;
+    position: relative;
+  }
+
+  nav a:hover {
+    text-shadow: 0 0 10px #fff, 0 0 15px #ff9800;
+  }
+
+  /* ===== DROPDOWN MENU ===== */
+  .dropdown {
+    position: relative;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    color: #333;
+    min-width: 200px;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .dropdown-content a {
+    color: #1976d2;
+    display: block;
+    padding: 10px 14px;
+    font-weight: 500;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .dropdown-content a:hover {
+    background: linear-gradient(to right, #1976d2, #ff9800);
+    color: white;
+  }
+
+  @media (min-width: 701px) {
+    .dropdown:hover > .dropdown-content {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+  }
+
+  .dropdown-content.open {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: #f5f5f5;
+    overflow: hidden;
+  }
+
+  .hero img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ===== CONTENT SECTIONS ===== */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  h2 {
+    color: #1976d2;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    color: #ff9800;
+    margin-top: 25px;
+  }
+
+  p {
+    margin-bottom: 18px;
+    color: #333;
+  }
+
+  ul { margin-left: 20px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: linear-gradient(to right, #1976d2, #ff9800);
+    color: #fff;
+    text-align: center;
+    padding: 35px 20px;
+  }
+
+  footer a {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  footer a:hover {
+    text-decoration: none;
+  }
+
+  @media (max-width: 700px) {
+    nav ul { gap: 10px; justify-content: center; flex-wrap: wrap; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="nav-container">
+    <div class="logo">
+      <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\images2.png" alt="Narayana School Logo">
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="schoolproject14.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+
+        <li class="dropdown">
+          <a href="#">Academics ▾</a>
+          <div class="dropdown-content">
+            <a href="ekidz.html">eKidz</a>
+            <a href="echamps.html">eChamps</a>
+            <a href="e-techno.html">eTechno</a>
+            <a href="sr-secondary.html">Sr. Secondary</a>
+            <a href="pedagogy.html">Pedagogy</a>
+          </div>
+        </li>
+
+        <li><a href="infrastructure.html">Infrastructure</a></li>
+        <li><a href="admission.html">Admission</a></li>
+        <li><a href="digitalinitiative.html">Digital Initiatives</a></li>
+        <li><a href="clubs.html">Clubs</a></li>
+        <li><a href="event.html">Events</a></li>
+        <li><a href="resultset.html">Results</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="careers.html">Careers</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+  <img src="C:\Users\Nemo\Downloads\Academics-1692280051-845266057.jpg" alt="Academics Banner">
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<section>
+  <h2>Academics Page</h2>
+  <p>At our institution, we are dedicated to empowering students to reach their fullest potential, guided by over 46 years of experience and a legacy of excellence. Our unique educational philosophy is rooted in a well-structured, age-appropriate approach that nurtures holistic growth — academically, physically, and emotionally.</p>
+
+  <h2>Our Unique Approach to Learning</h2>
+  <p>Our strength lies in research-backed teaching methodologies that go beyond academics. Through our integrated curriculum, micro-schedules, and the Adoption Programme, students receive personalized guidance and consistent academic support.</p>
+
+  <p>Platforms like nLearn and nConnect ensure seamless classroom-to-home learning integration, enabling parents to stay informed and students to access digital learning resources.</p>
+
+  <h2>Academic Programmes</h2>
+
+  <h3>eKidz (Nursery to UKG)</h3>
+  <p>The eKidz programme builds early learning foundations through child-centric, activity-based education. With a low student-to-teacher ratio, every child gets personalized care and attention.</p>
+
+  <h3>eChamps (Class 1 to 5)</h3>
+  <p>eChamps focuses on developing communication, social, and emotional skills. Activity-based and experiential learning helps students grasp core concepts and build confidence.</p>
+
+  <h3>eTechno (Class 6 to 10)</h3>
+  <p>Our eTechno programme introduces a Common Teaching and Examination system to maintain consistency across all classrooms. Students are also trained for Olympiads and guided through the Adoption Calling and Disha programmes for mental wellness.</p>
+
+  <h2>Tech-Enabled Framework</h2>
+  <p>With nConnect for parents and nLearn for students, our tech platforms simplify communication, progress tracking, and digital learning access — bridging the gap between home and school.</p>
+
+  <h2>Supporting Overall Development</h2>
+  <ul>
+    <li><strong>nSports:</strong> Structured sports curriculum for physical fitness.</li>
+    <li><strong>Soft Skills Development:</strong> Builds communication and confidence.</li>
+    <li><strong>Disha:</strong> Counselling initiative promoting mental wellness and balance.</li>
+  </ul>
+
+  <p>At Narayana School Raiganj, our mission is clear — to shape academically strong, emotionally balanced, and socially responsible individuals prepared for the future.</p>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 Narayana School Raiganj · All Rights Reserved</p>
+  <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms & Conditions</a></p>
+</footer>
+
+<!-- ===== JS FIXED ===== -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const dropdownLinks = document.querySelectorAll(".dropdown > a");
+
+  dropdownLinks.forEach(link => {
+    const menu = link.nextElementSibling;
+
+    link.addEventListener("click", e => {
+      if (window.innerWidth < 701) {
+        e.preventDefault();
+        document.querySelectorAll(".dropdown-content.open").forEach(m => {
+          if (m !== menu) m.classList.remove("open");
+        });
+        menu.classList.toggle("open");
+      }
+    });
+  });
+
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".dropdown")) {
+      document.querySelectorAll(".dropdown-content.open").forEach(m => m.classList.remove("open"));
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 701) {
+      document.querySelectorAll(".dropdown-content").forEach(m => m.classList.remove("open"));
+    }
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Narayana School – Raiganj, Uttar-Dinajpur</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --max: 1100px;
+      --pad: 16px;
+      --blue: #0077ff;
+      --orange: #ff8800;
+      --light-blue: #cce5ff;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: linear-gradient(120deg, #eaf6ff, #fff3e0);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      background: linear-gradient(90deg, #0066ff, #ff7b00);
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    nav img.logo {
+      height: 52px;
+      border-radius: 6px;
+      margin-right: 14px;
+      vertical-align: middle;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    nav img.logo:hover { transform: scale(1.1); }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+      justify-content: center;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 8px 14px;
+      border-radius: 6px;
+      color: white;
+      background-color: transparent;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+
+    /* Dropdown */
+    .dropdown { position: relative; }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: var(--white);
+      border-radius: 10px;
+      top: 42px;
+      min-width: 180px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 10px 14px;
+      color: var(--blue);
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .dropdown-content a:hover { background: var(--light-blue); }
+
+    .dropdown.active .dropdown-content { display: block; }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 450px;
+      background: #000;
+      border-bottom: 4px solid var(--orange);
+    }
+
+    .hero video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+    }
+
+    /* Section */
+    section {
+      padding: 40px 20px;
+      margin: 20px auto;
+      border-radius: 20px;
+      background: var(--white);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--orange);
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      text-align: justify;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    p strong { color: var(--blue); }
+
+    form {
+      display: grid;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 16px;
+      background: #f9fbff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    input, select, button {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+      width: 100%;
+    }
+
+    button {
+      background: linear-gradient(90deg, #00aaff, #ff7b00);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      background: linear-gradient(90deg, #ff8800, #0077ff);
+      color: #fff;
+      padding: 40px 0;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    footer img {
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    footer h3 { color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav aria-label="Primary">
+      <a href="schoolproject14.html">
+        <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\images2.png" alt="Narayana Raiganj Logo" class="logo" />
+      </a>
+      <ul>
+        <li><a href="schoolproject14.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="infrastructure.html">Infrastructure</a></li>
+        <li><a href="admission.html">Admission</a></li>
+        <li><a href="digitalinitiative.html">Digital Initiatives</a></li>
+        <li><a href="club.html">Clubs</a></li>
+        <li><a href="event.html">Events</a></li>
+        <li class="dropdown" id="resultsDropdown">
+          <a>Results ▾</a>
+          <div class="dropdown-content">
+            <a href="result24.html">Result 2024</a>
+            <a href="RESULTSET.HTML">Result Set (New)</a>
+          </div>
+        </li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="career.html">Careers</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\home.mov" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <!-- Welcome Section -->
+  <section class="wrap">
+    <h2>Welcome to Narayana School – Raiganj</h2>
+    <p>
+      At <strong>Narayana School, Raiganj</strong>, we nurture young minds with the perfect blend of 
+      academic excellence and holistic development. Our mission is to provide a space where 
+      curiosity meets knowledge, and learning becomes an exciting journey for every student.
+    </p>
+    <p>
+      Our campus is equipped with state-of-the-art facilities, digital classrooms, and passionate 
+      educators who inspire, innovate, and lead. Join us in shaping the leaders of tomorrow.
+    </p>
+  </section>
+
+  <!-- Admission Enquiry Section -->
+  <section class="wrap" style="background:linear-gradient(90deg,#e0f7fa,#fff3e0); text-align:center;">
+    <h2 style="color:#0077ff;">Admission Enquiry 2025–26</h2>
+    <p>Fill out this simple form to know more about our admission process.</p>
+
+    <form>
+      <label>Academic Year
+        <select><option>2025–2026</option></select>
+      </label>
+
+      <label>Reservation Type
+        <select>
+          <option>Select Reservation Type</option>
+          <option>SC</option>
+          <option>ST</option>
+          <option>OBC</option>
+          <option>General</option>
+          <option>EWS</option>
+          <option>Minority</option>
+        </select>
+      </label>
+
+      <label>Board <strong>CBSE</strong></label>
+
+      <label>Class
+        <select>
+          <option>Select Class</option>
+          <option>Nursery</option>
+          <option>LKG</option>
+          <option>UKG</option>
+          <option>Class I - X</option>
+          <option>Class XI - XII</option>
+        </select>
+      </label>
+
+      <p style="font-size:14px;text-align:center;opacity:.8">
+        By submitting, you agree to receive updates via SMS/WhatsApp.
+      </p>
+
+      <button type="button">Submit Now</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\Narayana School Logo.png" alt="School logo" height="56" />
+      <p>Inspiring learners. Igniting curiosity. Empowering futures since 1979.</p>
+      <h3>Contact Us</h3>
+      <p>TUSIPARA, RUPAHAR, RAIGANJ, WB-733123<br>
+         Toll Free: 1800-121-9199<br>
+         Principal: 8697054585 | Office: 8697054584<br>
+         Email: info@narayanagroup.com
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Toggle dropdown on click
+    const dropdown = document.getElementById('resultsDropdown');
+    const dropdownLink = dropdown.querySelector('a');
+
+    dropdownLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      dropdown.classList.toggle('active');
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Narayana School – Digital Initiatives</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --max: 1100px;
+      --pad: 16px;
+      --blue: #0077cc;
+      --orange: #ff7b00;
+      --light-blue: #eaf6ff;
+      --light-orange: #fff3e0;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: linear-gradient(120deg, #eaf6ff, #fff3e0);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--blue), var(--orange));
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    nav img.logo {
+      height: 52px;
+      border-radius: 6px;
+      margin-right: 14px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    nav img.logo:hover { transform: scale(1.05); }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+      justify-content: center;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.25);
+      transform: scale(1.05);
+    }
+
+    /* Dropdown */
+    .dropdown { position: relative; }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: var(--white);
+      border-radius: 10px;
+      top: 42px;
+      min-width: 180px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 10px 14px;
+      color: var(--blue);
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .dropdown-content a:hover { background: var(--light-blue); }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    /* Animated Title */
+    .page-title {
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff7b00, #ff4081, #0077cc, #22c55e);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 6s ease infinite, bounceTitle 2s infinite;
+      margin: 40px 0 20px;
+      text-shadow: 0 0 12px rgba(0,0,0,0.2);
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes bounceTitle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Video Section */
+    .hero-video {
+      width: 100%;
+      height: 450px;
+      overflow: hidden;
+      border-bottom: 4px solid var(--orange);
+      position: relative;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Section */
+    section {
+      padding: 40px 20px;
+      margin: 20px auto;
+      border-radius: 20px;
+      background: var(--white);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      max-width: var(--max);
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--orange);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .initiative-group {
+      background: var(--light-blue);
+      border-left: 5px solid var(--orange);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .initiative-group:hover {
+      transform: translateY(-5px);
+      background: var(--light-orange);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    }
+
+    /* QR Styles */
+    .qr {
+      position: absolute;
+      right: 25px;
+      top: 25px;
+      width: 170px;
+      height: 170px;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 0 14px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .qr-large {
+      width: 190px;
+      height: 190px;
+    }
+
+    .qr:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255, 136, 0, 0.8);
+    }
+
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { margin-bottom: 10px; font-size: 1.05em; }
+
+    .download-btn {
+      background: linear-gradient(90deg, var(--blue), var(--orange));
+      color: white;
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-block;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .download-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    p { color: #333; text-align: justify; line-height: 1.7; }
+
+    footer {
+      background: linear-gradient(90deg, var(--orange), var(--blue));
+      color: #fff;
+      text-align: center;
+      padding: 40px 0;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="wrap">
+    <nav aria-label="Primary">
+      <a href="index.html">
+        <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\images.png" alt="Narayana Raiganj Logo" class="logo" />
+      </a>
+      <ul>
+        <li><a href="schoolproject14.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="infrastructure.html">Infrastructure</a></li>
+        <li><a href="admission.html">Admission</a></li>
+        <li><a href="digitalinitiative.html">Digital Initiatives</a></li>
+        <li><a href="club.html">Clubs</a></li>
+        <li><a href="event.html">Events</a></li>
+        <li><a href="resultset.html">Results</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li class="dropdown">
+          <a href="#">Results ▾</a>
+          <div class="dropdown-content">
+            <a href="result24.html">Result 2024</a>
+            <a href="RESULTSET.html">Result Set (New)</a>
+          </div>
+        </li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="career.html">Careers</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Title -->
+  <h1 class="page-title">Narayana School Raiganj</h1>
+
+  <!-- Hero Video -->
+  <div class="hero-video">
+    <video autoplay muted loop playsinline>
+      <source src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\hjbjn.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Digital Initiatives -->
+  <section>
+    <h2>Digital Initiatives</h2>
+
+    <div class="initiative-group">
+      <img src="C:\Users\Nemo\Downloads\URL QR Code.png" alt="QR Code Learn" class="qr" />
+      <ul>
+        <li><strong>Learn:</strong> Video tutorials and concept cards</li>
+        <li><strong>Test:</strong> Weekly and mock tests</li>
+        <li><strong>Practice:</strong> Customized solutions and progress tracking</li>
+        <li><strong>Performance:</strong> Speed, accuracy, and ranking insights</li>
+        <li><strong>Exams:</strong> Weekly and biweekly tests</li>
+      </ul>
+      <p style="text-align:center;">
+        <a href="https://play.google.com/store/apps/details?id=com.narayanaelearn" class="download-btn" target="_blank">Download the App (Android)</a>
+        <a href="https://apps.apple.com/in/app/narayana-elearn/id123456789" class="download-btn" target="_blank">Download the App (iOS)</a>
+      </p>
+    </div>
+
+    <div class="initiative-group">
+      <img src="C:\Users\Nemo\Downloads\URL QR Code (1).png" alt="QR Code Connect" class="qr qr-large" />
+      <ul>
+        <li><strong>Connect:</strong> Parents, students, and schools</li>
+        <li><strong>Updates:</strong> Attendance, academics, and events</li>
+        <li><strong>Payments:</strong> Fees, reminders, and tracking</li>
+        <li><strong>Engage:</strong> Teachers, staff, and communications</li>
+        <li><strong>Leaves:</strong> Requests, approvals, and passes</li>
+      </ul>
+      <p style="text-align:center;">
+        <a href="https://play.google.com/store/apps/details?id=com.narayanaelearn" class="download-btn" target="_blank">Download the App (Android)</a>
+        <a href="https://apps.apple.com/in/app/narayana-elearn/id123456789" class="download-btn" target="_blank">Download the App (iOS)</a>
+      </p>
+    </div>
+
+    <p>To keep pace with the modern world, we have seamlessly integrated technology with education. The introduction of digital classrooms at Narayana Group of Schools enriches students’ understanding of critical concepts and builds digital fluency.</p>
+
+    <p>Explore the world of robotics at Narayana Schools, where technology and innovation meet comprehensive education. Our robotics curriculum empowers students with practical knowledge in the fields of STEM, fostering creativity, critical thinking, and problem-solving skills.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Narayana School Raiganj. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

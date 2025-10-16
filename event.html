@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Events – Narayana School Raiganj</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --max: 1100px;
+      --pad: 16px;
+      --blue: #0077cc;
+      --orange: #ff7b00;
+      --light-blue: #eaf6ff;
+      --light-orange: #fff3e0;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: linear-gradient(120deg, #eaf6ff, #fff3e0);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, var(--blue), var(--orange));
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Floating and Color-Changing Tabs */
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      animation: float 3s ease-in-out infinite, colorCycle 6s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes colorCycle {
+      0% { background-color: #ff6b6b; color: white; }
+      25% { background-color: #ffb703; color: #fff; }
+      50% { background-color: #06d6a0; color: #fff; }
+      75% { background-color: #219ebc; color: #fff; }
+      100% { background-color: #ff6b6b; color: #fff; }
+    }
+
+    nav a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    /* Hero Section (Video Only Now) */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      height: 420px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 4px solid var(--orange);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    .hero video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.85);
+    }
+
+    /* Section */
+    section {
+      background: var(--white);
+      margin: 30px auto;
+      padding: 40px 20px;
+      max-width: var(--max);
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      color: var(--orange);
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #333;
+      text-align: justify;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid.cols-2 {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+
+    .card {
+      background: var(--light-blue);
+      border-left: 5px solid var(--orange);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 10px rgba(0,0,0,0.08);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background: var(--light-orange);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .date {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--blue);
+    }
+
+    footer {
+      background: linear-gradient(90deg, var(--orange), var(--blue));
+      color: #fff;
+      padding: 40px 0;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="wrap">
+    <nav aria-label="Primary">
+      <ul>
+             <li><a href="schoolproject14.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="infrastructure.html">Infrastructure</a></li>
+        <li><a href="admission.html">Admission</a></li>
+        <li><a href="digitalinitiative.html">Digital Initiatives</a></li>
+        <li><a href="club.html">Clubs</a></li>
+        <li><a href="event.html">Events</a></li>
+        <li><a href="resultset.html">Results</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="careers.html">Careers</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Video (No Title) -->
+  <section class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="C:/Users/Nemo/Downloads/rally.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <!-- Introduction -->
+  <section class="wrap">
+    <h2>Celebrating Learning & Achievements</h2>
+    <p>At Narayana School Raiganj, every event is an opportunity for our students to learn, lead, and shine. From academic fairs to cultural performances, we ensure that every occasion nurtures creativity, teamwork, and school spirit.</p>
+  </section>
+
+  <!-- Upcoming Events -->
+  <section class="wrap">
+    <h2>Upcoming Events</h2>
+    <div class="grid cols-2">
+
+      <div class="card">
+        <img src="https://www.narayanaschools.in/assets/uploads/events/robotics-expo.jpg" alt="Robotics Expo" onerror="this.remove();" />
+        <div class="card-content">
+          <p class="date">November 2025</p>
+          <h3>Robotics & Coding Exhibition</h3>
+          <p>Students from Classes VI–XII will present their robotics projects using Scratch and Python-based sensors. This event showcases innovation, teamwork, and STEM learning.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.narayanaschools.in/assets/uploads/events/sports-day.jpg" alt="Annual Sports Day" onerror="this.remove();" />
+        <div class="card-content">
+          <p class="date">December 2025</p>
+          <h3>Annual Sports Meet</h3>
+          <p>A celebration of athletic talent and team spirit with track events, yoga displays, and inter-house competitions across all grades.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Past Highlights -->
+  <section class="wrap">
+    <h2>Past Highlights</h2>
+    <div class="grid cols-2">
+
+      <div class="card">
+        <img src="https://www.narayanaschools.in/assets/uploads/events/annual-day.jpg" alt="Annual Day Celebration" onerror="this.remove();" />
+        <div class="card-content">
+          <p class="date">March 2025</p>
+          <h3>Annual Day Celebration – “Harmony in Diversity”</h3>
+          <p>A spectacular showcase of music, dance, drama, and student talent, celebrating the rich culture and creativity of our learners.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.narayanaschools.in/assets/uploads/events/science-fair.jpg" alt="Science Exhibition" onerror="this.remove();" />
+        <div class="card-content">
+          <p class="date">February 2025</p>
+          <h3>Science & Innovation Fair</h3>
+          <p>Students demonstrated their innovative models and experiments on sustainability, robotics, and renewable energy solutions.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.narayanaschools.in/assets/uploads/events/cultural-fest.jpg" alt="Cultural Fest" onerror="this.remove();" />
+        <div class="card-content">
+          <p class="date">January 2025</p>
+          <h3>Cultural Fest – “Colours of India”</h3>
+          <p>An annual event featuring traditional performances and artistic expressions, showcasing the unity and diversity of our students.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2025 Narayana School Raiganj. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

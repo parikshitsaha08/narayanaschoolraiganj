@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Clubs & Activities – Narayana School Raiganj</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --max: 1100px;
+      --pad: 16px;
+      --blue: #0077cc;
+      --orange: #ff7b00;
+      --light-blue: #eaf6ff;
+      --light-orange: #fff3e0;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: linear-gradient(120deg, #eaf6ff, #fff3e0);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, var(--blue), var(--orange));
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.25);
+      transform: scale(1.05);
+    }
+
+    /* Title Animation */
+    .page-title {
+      text-align: center;
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff7b00, #ff4081, #0077cc, #22c55e);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 6s ease infinite, bounceTitle 2s infinite;
+      margin: 40px 0 20px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes bounceTitle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 20px;
+      margin: 20px auto;
+      border-radius: 20px;
+      background: var(--white);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      max-width: var(--max);
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--orange);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      text-align: justify;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    /* Club Grid */
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid.cols-3 {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .card {
+      border-radius: 12px;
+      background: var(--light-blue);
+      border-left: 5px solid var(--orange);
+      padding: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background: var(--light-orange);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      color: var(--blue);
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .card p {
+      text-align: justify;
+      color: #444;
+      font-size: 1em;
+    }
+
+    /* List */
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+      font-size: 1.05em;
+      position: relative;
+      padding-left: 25px;
+    }
+
+    ul li::before {
+      content: "✔";
+      color: var(--orange);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, var(--orange), var(--blue));
+      color: #fff;
+      text-align: center;
+      padding: 40px 0;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="wrap">
+    <nav aria-label="Primary">
+      <ul>
+               <li><a href="schoolproject14.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="infrastructure.html">Infrastructure</a></li>
+        <li><a href="admission.html">Admission</a></li>
+        <li><a href="digital.html">Digital Initiatives</a></li>
+        <li><a href="club.html">Clubs</a></li>
+        <li><a href="event.html">Events</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="careers.html">Careers</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Animated Page Title -->
+  <h1 class="page-title">Clubs & Activities</h1>
+
+  <!-- Intro -->
+  <section class="wrap">
+    <h2>Beyond Classrooms: Learning through Clubs</h2>
+    <p>At Narayana School Raiganj, we believe education extends beyond textbooks. Our club activities foster creativity, teamwork, leadership, and critical thinking. Students explore new interests, showcase their talents, and grow holistically through our wide range of school clubs.</p>
+  </section>
+
+  <!-- Club Highlights -->
+  <section class="wrap">
+    <h2>Our Clubs</h2>
+    <div class="grid cols-3">
+
+      <div class="card">
+        <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\robot1.JPG" alt="Robotics Club">
+        <h3>Robotics Club</h3>
+        <p>Students design and program robots using Scratch and Python-based sensors. This club enhances logical thinking, problem-solving, and innovation, making students future-ready in automation and AI.</p>
+      </div>
+
+      <div class="card">
+        <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\science.jpeg" alt="Science Club">
+        <h3>Science Club</h3>
+        <p>The Science Club encourages young minds to experiment, explore, and discover the wonders of science through hands-on projects, models, and exhibitions.</p>
+      </div>
+
+      <div class="card">
+        <img src="C:\Users\Nemo\Downloads\WhatsApp Image 2025-10-15 at 14.00.55_2e03a51d.jpg" alt="Literary Club">
+        <h3>Literary Club</h3>
+        <p>Enhancing language and expression, this club develops communication, debate, and writing skills through creative writing, elocution, and speech competitions.</p>
+      </div>
+
+      <div class="card">
+        <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\music.JPG" alt="Music Club">
+        <h3>Music Club</h3>
+        <p>Students learn vocal and instrumental music, exploring Indian classical and contemporary styles to nurture creativity and artistic confidence.</p>
+      </div>
+
+      <div class="card">
+        <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\dance.JPG" alt="Dance Club">
+        <h3>Dance Club</h3>
+        <p>From classical to modern dance forms, this club helps students express themselves rhythmically while improving coordination and self-expression.</p>
+      </div>
+
+      <div class="card">
+        <img src="C:\Users\Nemo\OneDrive\Desktop\Academic Expo\sports.jpeg" alt="Sports Club">
+        <h3>Sports & Fitness Club</h3>
+        <p>Physical fitness is vital for holistic growth. Our Sports Club promotes teamwork, discipline, and health through games, athletics, and yoga sessions.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="wrap">
+    <h2>Why Join a Club?</h2>
+    <div class="card">
+      <ul>
+        <li>Builds leadership and teamwork skills.</li>
+        <li>Encourages creative and critical thinking.</li>
+        <li>Boosts confidence through performances and exhibitions.</li>
+        <li>Promotes social skills and emotional intelligence.</li>
+        <li>Prepares students for real-world challenges through collaboration.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Narayana School Raiganj. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
